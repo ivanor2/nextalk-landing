@@ -7,9 +7,9 @@
 // Если вы загружаете этот лэндинг на отдельный домен или хостинг,
 // укажите здесь прямой URL вашего сервера с мессенджером:
 window.NEXTALK_CONFIG = {
-  appUrl: '../index.php',
-  loginUrl: '../login.php',
-  registerUrl: '../register.php',
+  appUrl: 'https://chat.nextalk.website/',
+  loginUrl: 'https://chat.nextalk.website/login.php',
+  registerUrl: 'https://chat.nextalk.website/register.php',
   authApiUrl: 'http://localhost:3000'
 };
 

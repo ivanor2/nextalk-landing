@@ -1,4 +1,4 @@
-# robots.txt for NexTalk (https://landing/)
+# robots.txt for NexTalk (https://nextalk.website/)
 User-agent: *
 Allow: /
 Disallow: /vendor/
@@ -9,6 +9,6 @@ Allow: /
 Clean-param: ref /
 Clean-param: from /
 
-Host: https://landing
-Sitemap: https://landing/sitemap.xml
+Host: https://nextalk.website
+Sitemap: https://nextalk.website/sitemap.xml
 
