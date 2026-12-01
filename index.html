@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru" data-theme="dark">
 
 <head>
@@ -407,45 +407,53 @@
             <th>Статус</th>
           </tr>
         </thead>
-        <tbody>
-          <tr class="node-row" data-search="node-one основной wss://nextalk-dev.loca.lt" data-status="active">
+        <tbody id="nodesPreviewTbody">
+          <tr class="node-row"
+            data-search="node-one основной node.nextalk.website wss://node.nextalk.website https://node.nextalk.website"
+            data-status="pending">
             <td>
-              <div class="node-name-title">node-one (Основной узел)</div>
-              <div class="node-key-mono">RSA_PUB_KEY_DEMO_01...</div>
+              <div class="node-name-title">Основной узел (node.nextalk.website)</div>
+              <div class="node-key-mono">https://node.nextalk.website</div>
             </td>
-            <td><code class="code-tag">wss://nextalk-dev.loca.lt</code></td>
-            <td><strong>142</strong><span style="font-size:12px;color:var(--text-muted)">польз.</span></td>
-            <td><span class="ping-badge" data-url="https://nextalk-dev.loca.lt">online</span></td>
-            <td><span class="badge-status badge-active"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                  fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="8" />
-                </svg> Онлайн</span></td>
-          </tr>
-          <tr class="node-row" data-search="local-node локальный ws://127.0.0.1:3001" data-status="active">
-            <td>
-              <div class="node-name-title">local-node (Локальный сервер)</div>
-              <div class="node-key-mono">RSA_PUB_KEY_DEMO_02...</div>
-            </td>
-            <td><code class="code-tag">ws://127.0.0.1:3001</code></td>
-            <td><strong>18</strong><span style="font-size:12px;color:var(--text-muted)">польз.</span></td>
-            <td><span class="ping-badge" data-url="http://127.0.0.1:3001">online</span></td>
-            <td><span class="badge-status badge-active"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                  fill="currentColor" class="bi bi-circle-fill" viewBox="0 0 16 16">
-                  <circle cx="8" cy="8" r="8" />
-                </svg> Онлайн</span></td>
-          </tr>
-          <tr class="node-row" data-search="campus-hub университет wss://campus.nextalk.net" data-status="pending">
-            <td>
-              <div class="node-name-title">campus-hub (Университетский)</div>
-              <div class="node-key-mono">RSA_PUB_KEY_DEMO_03...</div>
-            </td>
-            <td><code class="code-tag">wss://campus.nextalk.net</code></td>
-            <td><strong>35</strong><span style="font-size:12px;color:var(--text-muted)">польз.</span></td>
-            <td><span class="ping-badge" data-url="https://campus.nextalk.net">тест</span></td>
+            <td><code class="code-tag">wss://node.nextalk.website</code></td>
+            <td><strong>—</strong><span style="font-size:12px;color:var(--text-muted)">польз.</span></td>
+            <td><span class="ping-badge" data-url="https://node.nextalk.website"
+                data-ws="wss://node.nextalk.website">...</span></td>
             <td><span class="badge-status badge-pending"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                   fill="currentColor" class="bi bi-circle" viewBox="0 0 16 16">
                   <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-                </svg> На проверке</span></td>
+                </svg> Проверка...</span></td>
+          </tr>
+          <tr class="node-row"
+            data-search="туннель localtunnel nextalk-auth.loca.lt wss://nextalk-auth.loca.lt https://nextalk-auth.loca.lt"
+            data-status="pending">
+            <td>
+              <div class="node-name-title">Туннель LocalTunnel (nextalk-auth.loca.lt)</div>
+              <div class="node-key-mono">https://nextalk-auth.loca.lt</div>
+            </td>
+            <td><code class="code-tag">wss://nextalk-auth.loca.lt</code></td>
+            <td><strong>—</strong><span style="font-size:12px;color:var(--text-muted)">польз.</span></td>
+            <td><span class="ping-badge" data-url="https://nextalk-auth.loca.lt"
+                data-ws="wss://nextalk-auth.loca.lt">...</span></td>
+            <td><span class="badge-status badge-pending"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                  fill="currentColor" class="bi bi-circle" viewBox="0 0 16 16">
+                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                </svg> Проверка...</span></td>
+          </tr>
+          <tr class="node-row"
+            data-search="local-node локальный localhost 127.0.0.1 ws://127.0.0.1:3001 http://127.0.0.1:3001"
+            data-status="pending">
+            <td>
+              <div class="node-name-title">Локальный узел (Localhost Dev)</div>
+              <div class="node-key-mono">http://127.0.0.1:3001</div>
+            </td>
+            <td><code class="code-tag">ws://127.0.0.1:3001</code></td>
+            <td><strong>—</strong><span style="font-size:12px;color:var(--text-muted)">польз.</span></td>
+            <td><span class="ping-badge" data-url="http://127.0.0.1:3001" data-ws="ws://127.0.0.1:3001">...</span></td>
+            <td><span class="badge-status badge-pending"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                  fill="currentColor" class="bi bi-circle" viewBox="0 0 16 16">
+                  <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                </svg> Проверка...</span></td>
           </tr>
         </tbody>
       </table>
