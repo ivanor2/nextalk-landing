@@ -1,25 +1,48 @@
-name: Deploy NexTalk Auth
+name: Deploy NexTalk Landing
 
 on:
   push:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to VPS via SSH
+      - name: Check required secrets
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          missing=0
+          for var in VPS_HOST VPS_USER VPS_SSH_KEY; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Secret $var is missing or empty. Add it in Repository Settings -> Secrets and variables -> Actions."
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Deploy static files to VPS via SSH
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT || 22 }}
+          port: ${{ secrets.VPS_PORT || '22' }}
           script: |
             set -e
-            cd /var/www/nextalk
+            DEPLOY_DIR="/var/www/nextalk"
+            git config --global --add safe.directory "$DEPLOY_DIR" || true
+            cd "$DEPLOY_DIR"
             git fetch origin main
             git reset --hard origin/main
-            docker compose up -d --build
-            docker image prune -f
+            echo "Landing deployed successfully at $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
